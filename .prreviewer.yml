@@ -1,0 +1,6 @@
+# Settings for the PR reviewer App (read from main).
+min_severity: low
+ignore:
+  - "*.md"
+max_cost_per_pr: 0.05
+max_cost_per_day: 0.50
