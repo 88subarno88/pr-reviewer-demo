@@ -10,3 +10,10 @@ def discounted(price: int, percent: int) -> int:
 
 def total(prices: list[int]) -> int:
     return sum(prices)
+
+
+def average(prices: list[int]) -> int | None:
+    """The mean price, rounded down; None for no prices."""
+    if not prices:
+        return None
+    return sum(prices) // len(prices)
