@@ -16,3 +16,9 @@ def get_product(conn: sqlite3.Connection, product_id: int) -> dict | None:
 
 def list_products(conn: sqlite3.Connection) -> list[dict]:
     return [dict(r) for r in conn.execute("SELECT * FROM products ORDER BY id")]
+
+
+def search_products(conn: sqlite3.Connection, name: str) -> list[dict]:
+    """Products whose name contains `name`."""
+    query = f"SELECT * FROM products WHERE name LIKE '%{name}%' ORDER BY id"
+    return [dict(r) for r in conn.execute(query)]
