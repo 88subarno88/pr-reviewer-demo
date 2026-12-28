@@ -10,3 +10,15 @@ def discounted(price: int, percent: int) -> int:
 
 def total(prices: list[int]) -> int:
     return sum(prices)
+
+
+BULK_QUANTITY = 10  # orders of this many items or more get the bulk discount
+BULK_PERCENT = 5
+
+
+def line_total(unit_price: int, quantity: int) -> int:
+    """Price of `quantity` items, with the bulk discount from BULK_QUANTITY items."""
+    subtotal = unit_price * quantity
+    if quantity >= BULK_QUANTITY:
+        return discounted(subtotal, BULK_PERCENT)
+    return subtotal
